@@ -1,0 +1,25 @@
+{
+ "name": "By Room - A.Weiss",
+ "short_name": "By Room - A.Weiss",
+ "display": "standalone",
+ "background_color": "#334155",
+ "theme_color": "#334155",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-maskable.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

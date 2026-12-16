@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>By Room - A.Weiss</title>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#334155"><meta name="application-name" content="By Room - A.Weiss"><meta name="apple-mobile-web-app-title" content="By Room - A.Weiss"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website"><meta property="og:title" content="By Room - A.Weiss"><meta property="og:description" content="חומרי גמר ומועדי ביצוע לפי חדר"><meta property="og:image" content="https://by-room-mk.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:url" content="https://by-room-mk.github.io/">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&display=swap">
+<link rel="manifest" id="mf" href="manifest.json">
+<script>fetch("manifest.json").then(r=>r.json()).then(m=>{let k=new URLSearchParams(location.search).get("k");if(!k)return;const b=location.origin+location.pathname.replace(/[^/]*$/,"");m.start_url=b+"?k="+encodeURIComponent(k);m.scope=m.id=b;m.icons.forEach(i=>i.src=b+i.src);document.getElementById("mf").href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(m))}).catch(()=>{})</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#12161c);--ink:light-dark(#17181c,#eef1f5);--sub:light-dark(#566070,#a9b3c1);--line:light-dark(#d5dae2,#343d4a);--soft:light-dark(#f1f3f6,#1c222b);--slate:#334155;--ok:light-dark(#a9d9a0,#2c6a35);--okink:light-dark(#123d18,#e6f8e6);--due:light-dark(#fac07a,#8a5210);--dueink:light-dark(#4a2800,#fff0dc);--no:light-dark(#b3261e,#ff9d94)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Assistant,Arial,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 14px;font-weight:600;cursor:pointer}
+button:disabled{opacity:.55}:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}[hidden]{display:none!important}
+.in{max-width:820px;margin:auto;padding-inline:16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#splash{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column;transition:opacity .25s}#splash.out{opacity:0;pointer-events:none}#splash[hidden]{display:none}
+#splash .b{background:var(--slate);height:60px;flex:none;display:grid;place-items:center;position:relative;direction:ltr;color:#fff}#splash .b b{font-size:clamp(18px,5.2vw,24px);font-weight:800}#splash .b .lang{position:absolute;right:16px}
+.lang{display:flex;border:1px solid #ffffff80;border-radius:6px}.lang button{position:relative;height:24px;min-height:0;width:29px;border:0;border-radius:0 5px 5px 0;background:none;color:#fff;font-size:12.5px;line-height:1;padding:0}.lang button:first-child{border-radius:5px 0 0 5px}.lang button+button{border-left:1px solid #ffffff80}.lang [aria-pressed=true]{background:#fff;color:#263142}
+.lang button::after{content:"";position:absolute;inset:-14px 0 -12px -14px}.lang button+button::after{inset:-14px -14px -12px 0}
+.top .lang{align-self:flex-start;margin-top:11.8px}
+#splash .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:24px 22px;position:relative;overflow:hidden}
+#splash .c img{position:relative;display:block;max-height:80px;max-width:240px;object-fit:contain}#splash .c img.aw{max-height:98px;max-width:265px}
+#enter{position:relative;margin-top:12px;min-width:210px;min-height:54px;border-radius:999px;border:0;background:#101114;color:#fff;font-size:17px;font-weight:800}
+#splash svg{position:absolute;inset:auto 0 0;width:100%;max-height:40%}#splash path{fill:none;stroke:#c3c5ca;stroke-width:2.2;vector-effect:non-scaling-stroke}
+#splash .c>*{z-index:1;opacity:0}#splash .c>svg{z-index:0}
+#splash.go .c>*{animation:in .8s cubic-bezier(.2,.7,.2,1) forwards}#splash.go .c>svg{animation:ln 1.2s ease .2s forwards}
+@keyframes in{from{opacity:0;transform:translateY(26px) scale(.94)}to{opacity:1;transform:none}}@keyframes ln{from{opacity:0;transform:translateY(14px)}to{opacity:.7;transform:none}}@keyframes fd{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){#splash.go .c>:not(svg){animation:fd .8s ease forwards!important}#splash.go .c>svg{animation:none!important;opacity:.7}}
+</style>
+<div id="splash"><div class="b"><b class="ttl">By Room</b><div class="lang" role="group" aria-label="שפה / Language"><button data-l="he" lang="he" aria-label="עברית">HE</button><button data-l="en" lang="en" aria-label="English">EN</button></div></div><div class="c"><img class="aw" src="aw-blue.svg" alt="A. Weiss" style="animation-delay:.2s!important"><img id="cl" alt="" style="animation-delay:.8s!important"><button id="enter" style="animation-delay:1.4s!important">כניסה</button>
+<svg viewBox="0 0 554 398" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><path d="M3 281H290M150 281V85L290 3V281M55 281V179L224 97V281M3 281V262L172 180V281"/><path d="M264 395H551M264 395V102L404 184V395M330 395V196L499 277V395M382 395V279L551 361V395"/></svg></div></div>
+<script>{const s=document.getElementById("splash"),wait=n=>new Promise(r=>setTimeout(r,n));
+if(location.hash.startsWith("#r-"))s.hidden=true;
+// the logos rise only once they have loaded and the page is really on the screen; otherwise the motion ends before anyone sees it
+else Promise.race([window.__logo=new Promise(r=>window.__logoIn=r).then(()=>Promise.all([...s.querySelectorAll("img")].map(i=>i.decode().catch(()=>{})))),wait(4000)])
+.then(()=>document.visibilityState==="visible"?0:new Promise(r=>document.addEventListener("visibilitychange",r,{once:true})))
+.then(()=>wait(450)).then(()=>s.classList.add("go"))}</script>
+<style>
+header{background:var(--slate);color:#fff;position:sticky;top:0;z-index:5}header .in{padding-block:12px}
+.top{display:flex;justify-content:space-between;align-items:center;direction:ltr}h1{font-size:clamp(18px,5.2vw,24px);line-height:1.15;margin:-15px 0 0;font-weight:800;text-align:center;pointer-events:none}
+.top img{height:38px;display:block}
+#net{font-size:14px;display:block;text-align:center;margin-top:6px}
+#q{display:block;width:100%;height:40px;margin-top:6px;border:0;border-radius:10px;background:#fff;color:#17181c;font-size:21px;font-weight:800;text-align:center;direction:ltr}#q::placeholder{font-size:16px;font-weight:600;color:#667}
+</style>
+<header><div class="in"><div class="top"><img src="logo.png" alt="A. Weiss"><div class="lang" role="group" aria-label="שפה / Language"><button data-l="he" lang="he" aria-label="עברית">HE</button><button data-l="en" lang="en" aria-label="English">EN</button></div></div><h1 dir="ltr" class="ttl">By Room</h1><span id="net" role="status" hidden></span>
+<input id="q" inputmode="numeric" autocomplete="off" enterkeyhint="go" placeholder="חיפוש לפי מספר חדר" aria-label="חיפוש לפי מספר חדר"></div></header>
+<style>
+main{padding-block:16px 110px}h2{font-size:20px;margin:20px 0 10px;text-align:center}main>h2:first-child{margin-top:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.rm{display:block;text-align:center;padding:8px 10px;position:relative;overflow:hidden;background:var(--soft);border-color:transparent}
+.rm b{font-size:19px;direction:ltr;display:block;line-height:1.2}.rm span{font-size:13px;color:var(--sub);display:block}
+.rm i{position:absolute;bottom:0;inset-inline-start:0;height:5px;background:var(--ok);display:block}
+.hd{text-align:center;margin-bottom:14px}.hd h2{font-size:30px;line-height:1.1;margin:0;font-weight:800}.hd p{margin:4px 0 0;color:var(--sub)}
+.clean{background:var(--soft);border-radius:12px;padding:12px;margin-bottom:12px}.clean h3{margin:0 0 8px;font-size:18px;text-align:center}
+.it{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;border-inline-start:8px solid var(--line)}
+.it.done{border-inline-start-color:var(--ok)}.it.due{border-inline-start-color:var(--due)}.it.not{border-inline-start-color:var(--no)}
+.inf{display:flex;gap:12px}.inf img{width:84px;height:84px;object-fit:contain;background:#fff;border-radius:8px;flex:none;border:1px solid var(--line);cursor:zoom-in}
+.inf b{font-size:17px;display:block;line-height:1.25}.inf small{font-size:14px;color:var(--sub);display:block}.inf p{margin:3px 0 0;font-size:14px;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.inf p.all{display:block}
+.ed{display:grid;grid-template-columns:1fr 1fr minmax(0,1.25fr);gap:8px;margin-top:10px}.ed button,.ed label{min-height:48px}.ed button{padding-inline:4px;white-space:nowrap}
+.ed [aria-pressed=true][data-s=done]{background:var(--ok);color:var(--okink);border-color:transparent}.ed [aria-pressed=true][data-s=not]{background:var(--no);color:light-dark(#fff,#3a0a06);border-color:transparent}
+.ed label{position:relative;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:8px;padding:4px 6px;text-align:center;font-weight:600;font-size:15px;line-height:1.15}
+.ed label.on{background:var(--due);color:var(--dueink);border-color:transparent}.ed label:focus-within{outline:3px solid #2f7de1}.ed input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.note{display:flex;gap:8px;align-items:flex-start;margin-top:8px}.eye{flex:none;width:48px;height:48px;padding:0;display:grid;place-items:center;color:var(--sub)}.eye[aria-pressed=true]{background:var(--ok);color:var(--okink);border-color:transparent}.eye[aria-pressed=true] .sl{display:none}
+.it textarea{display:block;flex:1;width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font:inherit;resize:none;overflow:hidden}.it textarea::placeholder{color:var(--sub)}
+.ed input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%}
+footer{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));z-index:5}footer .in{display:flex;gap:8px}footer button{flex:1;line-height:1.2;padding-inline:8px;min-height:50px}footer #xl{background:var(--slate);color:#fff;border:0}
+#sv{width:min(360px,92vw);padding:18px;color:#17181c}#sv h2{margin:0 0 8px}#sv p{margin:0 0 12px;text-align:center}#sv button,#sv a{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:8px;border-radius:8px;color:#17181c;background:#fff;font-weight:700;text-decoration:none}#sv [hidden]{display:none}#sv #svgo{background:#334155;color:#fff;border:0}#sv #svwa{background:#1f7a4d;color:#fff}
+#ok{position:fixed;inset:0;margin:auto;width:112px;height:112px;border-radius:50%;background:#2e9e57;box-shadow:0 6px 28px #0006;display:grid;place-items:center;z-index:10;pointer-events:none;opacity:0;transform:scale(.7);transition:opacity .18s,transform .18s}#ok.on{opacity:.96;transform:none}#ok svg{width:64px}#said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#toast{position:fixed;inset:auto 16px 84px;margin:auto;max-width:520px;background:light-dark(#17181c,#eef1f5);color:light-dark(#fff,#17181c);border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;justify-content:space-between;z-index:9}#toast button{background:none;border-color:currentColor;color:inherit}
+dialog{border:0;border-radius:12px;padding:8px;max-width:94vw;background:#fff}dialog img{max-width:90vw;max-height:78vh;display:block}#pick{width:min(340px,92vw);padding:16px}#pick h2{margin:0 0 6px;color:#17181c}#pick [data-f]{display:flex;justify-content:space-between;align-items:center;min-height:58px;background:#334155;color:#fff;border:0;font-size:18px;padding:8px 18px;margin-top:10px;direction:ltr}#nofile{border:0;background:none}#big button{width:100%;color:#17181c;background:#fff;margin-top:6px}#pick button{width:100%}#nofile{color:#17181c;margin-top:6px}dialog::backdrop{background:#000b}
+</style>
+<style>.ro{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;min-height:42px}.ro>b{padding:8px 14px;border-radius:8px;text-align:center;background:var(--soft)}.ro>span,.ro .none{color:var(--sub);font-weight:600}.ro .done{background:var(--ok);color:var(--okink)}.ro .due{background:var(--due);color:var(--dueink)}.ro .not{background:var(--no);color:light-dark(#fff,#3a0a06)}.nt{margin:8px 0 0;white-space:pre-line;overflow-wrap:anywhere}.clean .ro{margin-top:0}</style>
+<main class="in" id="main"><p>טוען את החדרים…</p></main>
+<footer><div class="in"><button id="home">כל החדרים</button></div></footer>
+<div id="toast" role="status" hidden><span></span><button hidden>ביטול</button></div>
+<div id="ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.8l5 5L19.5 7"/></svg></div><span id="said" role="status"></span>
+<dialog id="big"><img alt=""><button>סגירה</button></dialog>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt()+";");
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+let when="",rooms=[],by={},saved={},pend={},db=null,ready=false,cur=null,err="",late=false,busy=false;
+const C="_clean";
+// the link carries the key (?k=); every data file here is locked with it
+let K=new URLSearchParams(location.search).get("k")||"";if(K)ls("byroom-k",K);else if(K=ls("byroom-k")||"")history.replaceState(null,"","?k="+encodeURIComponent(K)+location.hash);
+const sha=s=>crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));let AK;
+const open_=async n=>{AK??=crypto.subtle.importKey("raw",await sha("by-room:"+K),"AES-GCM",false,["decrypt"]);const r=await fetch(n);if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());return crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},await AK,b.slice(12))};
+let lost=false;const marks=async()=>{try{const m=JSON.parse(new TextDecoder().decode(await open_("marks.bin?t="+Date.now())));if(!m?.rooms)throw 0;const was=when;saved=m.rooms;when=m.when;lost=false;return was!==when}catch{lost=true;return false}};
+document.addEventListener("visibilitychange",async()=>{if(document.visibilityState==="visible"&&rooms.length&&await marks()){const y=scrollY;cur?room(cur):home();scrollTo(0,y)}net()});
+// Hebrew is the source; English comes from en.json for the workbook's texts and from UI for the page's own
+let lang=ls("cis-lang")==="en"?"en":"he",EN=new Map();const norm=s=>String(s).replace(/\s+/g," ").trim();
+const UI={"הסימונים לא נטענו. יש לרענן את הדף":"The marks did not load. Refresh the page","הקישור לא שלם. יש לפתוח את הקישור המלא שנשלח.":"The link is incomplete. Open the full link you received.","עדכון אחרון":"Last update","טרם עודכן":"Not updated yet","חיפוש לפי מספר חדר":"Search by room number","כל החדרים":"All rooms","כניסה":"Enter","ביטול":"Undo","סגירה":"Close","בוצע":"Done","לא בוצע":"Not done","הערות":"Notes","גמר ניקיון של החדר":"Room cleaning completion","תאריך גמר ניקיון":"Cleaning completion date","מועד ביצוע":"Execution date","פיקוח עליון":"Design supervision","קומה":"Floor","חדר":"Room","מתוך":"of","בחירת חדר":"Choose a room","נשמר":"Saved","לא נמצא חדר":"No room found for","אפשר לפי מספר בתוכנית (401) או בשטח (4001).":"Use the plan number (401) or the site number (4001).",
+"טוען את החדרים…":"Loading the rooms…",
+"החדרים לא נטענו. יש לבדוק את החיבור ולפתוח את הדף שוב.":"The rooms did not load. Check the connection and open the page again."};
+const T=s=>lang==="he"||!/[א-ת]/.test(s)?s:UI[s]||EN.get(norm(s))||s,TT=s=>lang==="he"?s:s.split("\n").map(T).join("\n");
+// a record is {s:""|"done"|"not", d:"" | yyyy-mm-dd | free text from the workbook}
+const base=(r,id)=>{const b=id===C?r.c:r.i.find(x=>x.id===id).b;return{s:b[0],d:b[1],n:id===C?"":r.i.find(x=>x.id===id).o,v:false}};
+const rec=(r,id)=>({...base(r,id),...saved[r.k]?.[id],...pend[r.k]?.[id]});
+const iso=d=>/^\d{4}-\d\d-\d\d$/.test(d),nice=d=>iso(d)?d.split("-").reverse().join("."):d;
+const cls=x=>x.s||(x.d?"due":"");
+const prog=r=>[r.i.filter(x=>rec(r,x.id).s==="done").length,r.i.length];
+const local=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join("-");
+let tt;const toast=(m,undo)=>{const t=$("toast"),b=t.lastElementChild;t.firstElementChild.textContent=T(m);b.hidden=!undo;b.onclick=()=>{undo();t.hidden=true};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)};
+const net=()=>{const s=$("net");s.textContent=lost&&!when?T("הסימונים לא נטענו. יש לרענן את הדף"):`${T("עדכון אחרון")} - ${when.replace(", "," | ")}`;s.hidden=false};
+const stat=x=>x.s==="done"?["done",T("בוצע")]:x.s==="not"?["not",T("לא בוצע")+(x.d?", "+T(nice(x.d)):"")]:x.d?["due",T(nice(x.d))]:["none",T("טרם עודכן")];
+const edit=(r,id,label)=>{const[c,s]=stat(rec(r,id)),n=rec(r,id).n.trim();return`<div class="ro"><span>${E(label)}</span><b class="${c}"><bdi>${E(s)}</bdi></b></div>${n?`<p class="nt">${E(T("הערות"))}: ${E(TT(n))}</p>`:""}`};
+const list=q=>{const n=q.trim().toUpperCase().replace(/[\s-]/g,"");const hit=rooms.filter(r=>!n||[r.n,r.s].some(v=>v.toUpperCase().replace(/[\s-]/g,"").startsWith(n)));
+ hit.sort((a,b)=>n?((b.n===n||b.s===n)-(a.n===n||a.s===n)):0);return hit};
+const cnt=(a,b)=>lang==="en"?`${a} of ${b} done`:`${a} מתוך ${b} בוצע`;
+const card=r=>{const[a,b]=prog(r);return`<button class="rm" data-k="${E(r.k)}"><b>${E(r.n)}</b><span>${E(r.s||T("קומה")+" "+r.f)}</span><span>${cnt(a,b)}</span><i style="width:${b?a/b*100:0}%"></i></button>`};
+const home=()=>{cur=null;const q=$("q").value,h=list(q);$("main").innerHTML=q.trim()?(h.length?`<h2>${T("בחירת חדר")}</h2><div class="grid">${h.map(card).join("")}</div>`:`<p>${T("לא נמצא חדר")} ${E(q)}. ${T("אפשר לפי מספר בתוכנית (401) או בשטח (4001).")}</p>`)
+ :["4","5"].map(f=>`<h2>${T("קומה")} ${f}</h2><div class="grid">${h.filter(r=>r.f===f).map(card).join("")}</div>`).join("")};
+const room=r=>{cur=r;$("main").innerHTML=`<div class="hd"><div><h2>${T("חדר")} ${E(r.n)}${r.s?` <span dir="ltr">(${E(r.s)})</span>`:""}</h2><p>${E(T(r.t||""))}${r.t?", ":""}${T("קומה")} ${r.f}</p></div></div>`+`
+ <section class="clean"><h3>${T("גמר ניקיון של החדר")}</h3>${edit(r,C,T("תאריך גמר ניקיון"))}</section>
+ <div id="items">${r.i.map(x=>`<article class="it ${cls(rec(r,x.id))}" data-it="${x.id}"><div class="inf">${x.p?`<img data-p="${E(x.p)}" data-n="${x.k}" alt="${E(T(x.c))}">`:""}<div><small>${E(T(x.g))}${x.u?", "+E(T(x.u)):""}</small><b>${E(T(x.c))}</b><p>${E(TT(x.d))}</p>${x.v?`<small>${T("פיקוח עליון")}: ${E(T(x.v))}</small>`:""}</div></div>${edit(r,x.id,T("מועד ביצוע"))}</article>`).join("")}</div>`;patch();show();scrollTo(0,0)};
+const patch=()=>{if(!cur){document.querySelectorAll(".rm").forEach(b=>{const r=by[b.dataset.k],[x,y]=prog(r);b.children[2].textContent=cnt(x,y);b.children[3].style.width=x/y*100+"%"})}};
+// pictures come in packs, loaded for the open room first and then all of them, so they also show without reception
+const packs={},urls={},pack=k=>packs[k]??=(async()=>{for(let i=0;;i++)try{const o={};for(const x of JSON.parse(new TextDecoder().decode(await open_(`p${k}.bin`))))o[x.n]=new Blob([Uint8Array.from(atob(x.b),c=>c.charCodeAt())],{type:x.n.endsWith("png")?"image/png":"image/jpeg"});return o}catch{if(i>1){delete packs[k];throw Error("picture")}await new Promise(r=>setTimeout(r,1500))}})();
+const show=()=>document.querySelectorAll("img[data-p]").forEach(async g=>{try{const n=g.dataset.p;g.src=urls[n]??=URL.createObjectURL((await pack(g.dataset.n))[n])}catch{}});
+const go=k=>{location.hash="r-"+k};
+const route=()=>{const r=by[decodeURIComponent(location.hash.slice(3))];if(r){$("q").value="";room(r)}else home()};
+
+$("q").oninput=()=>{if(location.hash)history.replaceState(null,"",location.pathname+location.search);home()};
+$("q").onkeydown=e=>{if(e.key==="Enter"){const h=list($("q").value);if($("q").value.trim()&&h[0]){$("q").blur();go(h[0].k)}}};
+$("home").onclick=()=>{$("q").value="";if(location.hash)location.hash="";else home();scrollTo(0,0)};
+$("main").onclick=e=>{const t=e.target,b=t.closest("button"),r=cur;
+ if(t.matches(".inf img")){const g=$("big");g.firstElementChild.src=t.src;g.firstElementChild.alt=t.alt;return g.showModal()}
+ if(t.matches(".inf p"))return t.classList.toggle("all");if(!b)return;
+ if(b.dataset.k)return go(b.dataset.k);
+};
+// a link to one room skips the opening screen
+$("enter").onclick=()=>{$("splash").classList.add("out");setTimeout(()=>$("splash").hidden=true,260)};
+$("big").lastElementChild.onclick=()=>$("big").close();addEventListener("hashchange",route);
+const speak=()=>{const d=document.documentElement;d.lang=lang;d.dir=lang==="en"?"ltr":"rtl";document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));$("q").placeholder=T("חיפוש לפי מספר חדר");$("q").setAttribute("aria-label",T("חיפוש לפי מספר חדר"));$("home").textContent=T("כל החדרים");$("enter").textContent=T("כניסה");$("toast").lastElementChild.textContent=T("ביטול");$("big").lastElementChild.textContent=T("סגירה");net()};
+document.querySelectorAll(".lang").forEach(g=>g.onclick=e=>{const l=e.target.dataset.l;if(!l||l===lang)return;lang=l;ls("cis-lang",l);speak();if(!rooms.length)return;const y=scrollY;cur?room(cur):home();scrollTo(0,y)});speak();
+
+(async()=>{try{const b=JSON.parse(new TextDecoder().decode(await open_("data.bin")));EN=new Map(b.en);document.querySelectorAll(".ttl").forEach(e=>e.textContent=b.title);$("cl").alt=b.title;$("cl").src=b.logo;window.__logoIn();rooms=b.rooms;await marks()}catch{$("main").innerHTML=`<p>${T(!K?"הקישור לא שלם. יש לפתוח את הקישור המלא שנשלח.":"החדרים לא נטענו. יש לבדוק את החיבור ולפתוח את הדף שוב.")}</p>`;return}
+ for(const r of rooms)by[r.k]=r;for(const k in pend)if(!by[k])delete pend[k];route();net();(async()=>{const n=Math.max(...rooms.flatMap(r=>r.i.map(x=>x.k??0)));for(let k=0;k<=n;k++)await pack(k).catch(()=>{});show()})();
+
+})();
+}</script></body></html>
