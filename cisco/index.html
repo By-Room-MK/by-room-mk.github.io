@@ -106,7 +106,7 @@ const cls=x=>x.s||(x.d?"due":"");
 const prog=r=>[r.i.filter(x=>rec(r,x.id).s==="done").length,r.i.length];
 const local=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,"0")).join("-");
 let tt;const toast=(m,undo)=>{const t=$("toast"),b=t.lastElementChild;t.firstElementChild.textContent=T(m);b.hidden=!undo;b.onclick=()=>{undo();t.hidden=true};t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)};
-const net=()=>{const s=$("net");s.textContent=lost&&!when?T("הסימונים לא נטענו. יש לרענן את הדף"):`${T("עדכון אחרון")} - ${when.replace(", "," | ")}`;s.hidden=false};
+const net=()=>{const s=$("net");s.textContent=!when&&!lost?"":lost&&!when?T("הסימונים לא נטענו. יש לרענן את הדף"):`${T("עדכון אחרון")} - ${when.replace(", "," | ")}`;s.hidden=false};
 const stat=x=>x.s==="done"?["done",T("בוצע")]:x.s==="not"?["not",T("לא בוצע")+(x.d?", "+T(nice(x.d)):"")]:x.d?["due",T(nice(x.d))]:["none",T("טרם עודכן")];
 const edit=(r,id,label)=>{const[c,s]=stat(rec(r,id)),n=rec(r,id).n.trim();return`<div class="ro"><span>${E(label)}</span><b class="${c}"><bdi>${E(s)}</bdi></b></div>${n?`<p class="nt">${E(T("הערות"))}: ${E(TT(n))}</p>`:""}`};
 const list=q=>{const n=q.trim().toUpperCase().replace(/[\s-]/g,"");const hit=rooms.filter(r=>!n||[r.n,r.s].some(v=>v.toUpperCase().replace(/[\s-]/g,"").startsWith(n)));
@@ -139,7 +139,7 @@ $("big").lastElementChild.onclick=()=>$("big").close();addEventListener("hashcha
 const speak=()=>{const d=document.documentElement;d.lang=lang;d.dir=lang==="en"?"ltr":"rtl";document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));$("q").placeholder=T("חיפוש לפי מספר חדר");$("q").setAttribute("aria-label",T("חיפוש לפי מספר חדר"));$("home").textContent=T("כל החדרים");$("enter").textContent=T("כניסה");$("toast").lastElementChild.textContent=T("ביטול");$("big").lastElementChild.textContent=T("סגירה");net()};
 document.querySelectorAll(".lang").forEach(g=>g.onclick=e=>{const l=e.target.dataset.l;if(!l||l===lang)return;lang=l;ls("cis-lang",l);speak();if(!rooms.length)return;const y=scrollY;cur?room(cur):home();scrollTo(0,y)});speak();
 
-(async()=>{try{const b=JSON.parse(new TextDecoder().decode(await open_("data.bin")));EN=new Map(b.en);document.querySelectorAll(".ttl").forEach(e=>e.textContent=b.title);$("cl").alt=b.title;$("cl").src=b.logo;window.__logoIn();rooms=b.rooms;await marks()}catch{$("main").innerHTML=`<p>${T(!K?"הקישור לא שלם. יש לפתוח את הקישור המלא שנשלח.":"החדרים לא נטענו. יש לבדוק את החיבור ולפתוח את הדף שוב.")}</p>`;return}
+(async()=>{try{const b=JSON.parse(new TextDecoder().decode(await open_("data.bin")));EN=new Map(b.en);document.querySelectorAll(".ttl").forEach(e=>e.textContent=b.title);$("cl").alt=b.title;$("cl").src=b.logo;window.__logoIn?.();rooms=b.rooms;await marks()}catch{$("main").innerHTML=`<p>${T(!K?"הקישור לא שלם. יש לפתוח את הקישור המלא שנשלח.":"החדרים לא נטענו. יש לבדוק את החיבור ולפתוח את הדף שוב.")}</p>`;return}
  for(const r of rooms)by[r.k]=r;for(const k in pend)if(!by[k])delete pend[k];route();net();(async()=>{const n=Math.max(...rooms.flatMap(r=>r.i.map(x=>x.k??0)));for(let k=0;k<=n;k++)await pack(k).catch(()=>{});show()})();
 
 })();
